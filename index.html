@@ -33,6 +33,8 @@ header{background:var(--bg);color:var(--texte);padding:22px 0 6px}
 header .wrap{display:flex;align-items:baseline;justify-content:space-between}
 .logo{font-family:'Inter Tight',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.8px}
 .logo span{color:var(--laiton)}
+.tete-app{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.devise{font:500 12px 'Inter Tight',sans-serif;color:var(--gris);letter-spacing:.1px;white-space:nowrap}
 .sous{font-size:12px;color:var(--gris);letter-spacing:.2px}
 
 .carte{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:18px;margin-top:14px;box-shadow:0 1px 2px rgba(18,26,43,.04)}
@@ -201,7 +203,7 @@ div.champ{margin-top:16px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="logo">Calepin<span>.</span></div><div class="sous">Outils de l'agent immobilier</div></div></header>
+<header><div class="wrap tete-app"><div class="logo">Calepin<span>.</span></div><div class="devise">Conseiller, mesurer, estimer</div></div></header>
 
 <div class="wrap sous-nav" id="r-sub"><div class="seg" id="r-seg"><button data-v="frais" class="on">Frais</button><button data-v="cr">Compte rendu</button><button data-v="mes">Mesurage</button></div></div>
 <main class="wrap" id="sec-frais">
@@ -309,11 +311,13 @@ div.champ{margin-top:16px}
   </section>
 </main>
 
+<div class="wrap cache sous-nav" id="a-sub"><div class="seg deux" id="a-seg"><button data-v="budget" class="on">Budget</button><button data-v="dec">Découverte</button></div></div>
 <main class="wrap cache" id="sec-acq">
   <section class="carte">
-    <div class="seg deux" id="q-mode"><button data-v="fai" class="on">Je pars du FAI</button><button data-v="net">Je pars du net vendeur</button></div>
+    <div class="seg" id="q-mode"><button data-v="fai" class="on">Prix FAI</button><button data-v="net">Net vendeur</button><button data-v="budget">Budget total</button></div>
     <label class="champ"><span id="q-prix-lbl">Prix FAI</span>
-      <div class="input"><input id="q-fai" inputmode="numeric" autocomplete="off" placeholder="0"><em>€</em></div></label>
+      <div class="input"><input id="q-fai" inputmode="numeric" autocomplete="off" placeholder="0"><em>€</em></div>
+      <p class="aide cache" id="q-budget-aide">Tout ce que l'acquéreur peut mettre : prix FAI, frais de notaire et travaux saisis. Calepin en déduit le prix maximum à rechercher.</p></label>
     <label class="champ"><span>Honoraires TTC <a href="#" id="q-reset" class="cache" style="float:right;color:var(--laiton);text-decoration:none">↺ revenir au barème</a></span>
       <div class="input"><input id="q-hono" inputmode="numeric" autocomplete="off" placeholder="calculés automatiquement"><em>€</em></div>
       <p class="aide" id="q-hono-aide">Calculés d'après le barème. Tu peux les modifier.</p></label>
@@ -382,6 +386,84 @@ div.champ{margin-top:16px}
     </details>
   </section>
 </main>
+<main class="wrap cache" id="sec-dec">
+  <section class="carte">
+    <div class="titre">Contact</div>
+    <label class="champ" style="margin-top:0"><span>Date de la découverte</span><div class="input txt"><input type="date" data-da="date"></div></label>
+    <label class="champ"><span>Acquéreur(s)</span><div class="input txt"><input data-da="nom" autocomplete="off" placeholder="Nom et prénom"></div></label>
+    <label class="champ"><span>Téléphone</span><div class="input txt"><input data-da="tel" type="tel" inputmode="tel" autocomplete="off"></div></label>
+    <label class="champ"><span>E-mail</span><div class="input txt"><input data-da="email" type="email" inputmode="email" autocomplete="off" autocapitalize="off"></div></label>
+    <div class="champ"><span class="lbl">Origine du contact</span>
+      <div class="chips" data-dac="origine"><button data-v="Appel sur annonce">Appel sur annonce</button><button data-v="Portail ou site">Portail ou site</button><button data-v="Passage en agence">Passage en agence</button><button data-v="Recommandation">Recommandation</button><button data-v="Ancien client">Ancien client</button><button data-v="Autre">Autre</button></div></div>
+  </section>
+
+  <section class="carte">
+    <div class="titre">Situation</div>
+    <label class="champ" style="margin-top:0"><span>Composition du foyer</span><div class="input txt"><input data-da="foyer" autocomplete="off" placeholder="ex. couple, 2 enfants"></div></label>
+    <label class="champ"><span>Profession(s)</span><div class="input txt"><input data-da="profession" autocomplete="off"></div></label>
+    <div class="champ"><span class="lbl">Logement actuel</span>
+      <div class="chips" data-dac="logement"><button data-v="Locataire">Locataire</button><button data-v="Propriétaire, bien à vendre">Propriétaire, bien à vendre</button><button data-v="Propriétaire, sans vente">Propriétaire, sans vente</button><button data-v="Hébergé">Hébergé</button></div></div>
+    <label class="champ"><span>Bien à vendre</span><div class="input txt"><input data-da="bienAVendre" autocomplete="off" placeholder="Où, quelle valeur, déjà en vente ?"></div></label>
+  </section>
+
+  <section class="carte">
+    <div class="titre">Recherche</div>
+    <div class="champ" style="margin-top:0"><span class="lbl">Projet</span>
+      <div class="chips" data-dac="projet"><button data-v="Résidence principale">Résidence principale</button><button data-v="Résidence secondaire">Résidence secondaire</button><button data-v="Investissement locatif">Investissement locatif</button></div></div>
+    <div class="champ"><span class="lbl">Type de bien</span>
+      <div class="chips" data-dac="type"><button data-v="Appartement">Appartement</button><button data-v="Maison">Maison</button><button data-v="Les deux">Les deux</button></div></div>
+    <label class="champ"><span>Secteurs recherchés</span><div class="input txt"><input data-da="secteurs" autocomplete="off" placeholder="ex. Bayonne Marracq, Anglet Cinq Cantons"></div></label>
+    <div class="champ"><span class="lbl">Typologie minimum</span>
+      <div class="chips" data-dac="typo"><button data-v="T1">T1</button><button data-v="T2">T2</button><button data-v="T3">T3</button><button data-v="T4">T4</button><button data-v="T5 et plus">T5 et plus</button></div></div>
+    <label class="champ"><span>Surface minimum</span><div class="input txt"><input data-da="surface" data-num inputmode="numeric" placeholder="0"><em>m²</em></div></label>
+    <div class="champ"><span class="lbl">Critères recherchés</span>
+      <div class="chips coche" data-dacm="criteres"><button data-v="Extérieur">Extérieur</button><button data-v="Jardin">Jardin</button><button data-v="Stationnement">Stationnement</button><button data-v="Ascenseur">Ascenseur</button><button data-v="Cave">Cave</button><button data-v="Vue">Vue</button><button data-v="Calme">Calme</button><button data-v="Plain-pied">Plain-pied</button><button data-v="Proche écoles">Proche écoles</button><button data-v="Proche commerces">Proche commerces</button></div></div>
+    <div class="champ"><span class="lbl">Travaux acceptés</span>
+      <div class="chips" data-dac="travaux"><button data-v="Aucun">Aucun</button><button data-v="Rafraîchissement">Rafraîchissement</button><button data-v="Gros travaux">Gros travaux</button></div></div>
+    <label class="champ"><span>Indispensable</span><textarea class="cr-zone" data-da="indispensable" rows="2"></textarea></label>
+    <label class="champ"><span>Rédhibitoire</span><textarea class="cr-zone" data-da="redhibitoire" rows="2"></textarea></label>
+  </section>
+
+  <section class="carte">
+    <div class="titre">Budget et financement</div>
+    <label class="champ" style="margin-top:0"><span>Budget total, frais de notaire inclus</span><div class="input txt"><input data-da="budget" data-num inputmode="numeric" placeholder="0"><em>€</em></div></label>
+    <label class="champ"><span>Apport</span><div class="input txt"><input data-da="apport" data-num inputmode="numeric" placeholder="0"><em>€</em></div></label>
+    <label class="champ"><span>Revenus nets mensuels du foyer</span><div class="input txt"><input data-da="revenus" data-num inputmode="numeric" placeholder="0"><em>€</em></div></label>
+    <div class="champ"><span class="lbl">Financement</span>
+      <div class="chips" data-dac="financement"><button data-v="Comptant">Comptant</button><button data-v="Crédit">Crédit</button><button data-v="Crédit relais">Crédit relais</button></div></div>
+    <div class="champ"><span class="lbl">Où en est le financement</span>
+      <div class="chips" data-dac="banque"><button data-v="Pas encore vu">Pas encore vu</button><button data-v="Rendez-vous pris">Rendez-vous pris</button><button data-v="Accord de principe">Accord de principe</button><button data-v="Passe par un courtier">Passe par un courtier</button></div></div>
+    <div class="champ"><span class="lbl">Doit vendre avant d'acheter</span>
+      <div class="chips" data-dac="venteAvant"><button data-v="Oui">Oui</button><button data-v="Non">Non</button></div></div>
+    <button class="suivant" id="da-budget">Calculer le prix maximum →</button>
+  </section>
+
+  <section class="carte">
+    <div class="titre">Motivation</div>
+    <div class="champ" style="margin-top:0"><span class="lbl">Délai</span>
+      <div class="chips" data-dac="delai"><button data-v="Immédiat">Immédiat</button><button data-v="Moins de 3 mois">Moins de 3 mois</button><button data-v="3 à 6 mois">3 à 6 mois</button><button data-v="Plus de 6 mois">Plus de 6 mois</button></div></div>
+    <label class="champ"><span>Cherche depuis</span><div class="input txt"><input data-da="depuis" autocomplete="off" placeholder="ex. 6 mois"></div></label>
+    <label class="champ"><span>Biens déjà visités, offres faites</span><textarea class="cr-zone" data-da="visites" rows="2"></textarea></label>
+    <label class="champ"><span>Pourquoi ce projet</span><div class="input txt"><input data-da="motif" autocomplete="off" placeholder="ex. naissance, mutation"></div></label>
+  </section>
+
+  <section class="carte">
+    <div class="titre">Mon avis</div>
+    <div class="champ" style="margin-top:0"><span class="lbl">Projet</span>
+      <div class="chips" data-dac="serieux"><button data-v="Solide">Solide</button><button data-v="À confirmer">À confirmer</button><button data-v="Fragile">Fragile</button></div></div>
+    <label class="champ"><span>Biens à lui proposer</span><textarea class="cr-zone" data-da="aProposer" rows="2"></textarea></label>
+    <label class="champ"><span>Prochaine étape</span><div class="input txt"><input data-da="suite" autocomplete="off" placeholder="ex. visite jeudi 18 h"></div></label>
+  </section>
+
+  <section class="carte">
+    <div class="titre">Notes</div>
+    <textarea class="cr-zone" data-da="notes" rows="5" placeholder="Tout le reste"></textarea>
+  </section>
+
+  <section class="carte">
+    <p class="aide" style="margin:0">La découverte est enregistrée sur ce téléphone au fil de la saisie. Elle contient des coordonnées d'acquéreurs : réserve-la à l'équipe.</p>
+  </section>
+</main>
 
 <main class="wrap cache" id="sec-pieces">
   <section class="carte">
@@ -389,7 +471,6 @@ div.champ{margin-top:16px}
     <div class="compteur" id="p-compteur"></div>
   </section>
   <div id="p-listes"></div>
-  <section class="carte" style="text-align:center"><a href="#" id="p-raz" style="color:var(--gris);font-size:13px">Tout décocher</a></section>
 </main>
 
 <main class="wrap cache" id="sec-pv">
@@ -454,7 +535,6 @@ div.champ{margin-top:16px}
       <div class="chips" id="e-typom"><button data-v="T2">T2</button><button data-v="T3">T3</button><button data-v="T4" class="on">T4</button><button data-v="T5">T5</button><button data-v="T6+">T6+</button></div></div>
     <label class="champ"><span>Surface habitable</span>
       <div class="input"><input id="e-surf" inputmode="decimal" autocomplete="off" placeholder="0"><em>m²</em></div></label>
-    <button class="suivant" data-next="2">Continuer</button>
     </div>
   </section>
   <section class="carte etape" id="e-step2">
@@ -477,7 +557,6 @@ div.champ{margin-top:16px}
     </div>
     <div class="champ" id="e-bloc-cave"><span class="lbl">Cave</span>
       <div class="chips" id="e-cave"><button data-v="0" class="on">Non</button><button data-v="1">Oui</button></div></div>
-    <button class="suivant" data-next="3">Continuer</button>
     </div>
   </section>
   <section class="carte etape" id="e-step3">
@@ -596,11 +675,7 @@ div.champ{margin-top:16px}
   </section>
 
   <section class="carte">
-    <button class="suivant principal" id="cr-estimer" style="margin-top:0">Estimer ce bien</button>
-    <button class="suivant" id="cr-export">Exporter pour la réunion (PDF)</button>
-    <button class="suivant" id="cr-copier">Copier le compte rendu</button>
-    <button class="suivant" id="cr-nouveau" style="color:var(--rouge)">Nouveau compte rendu</button>
-    <p class="aide" id="cr-msg" style="text-align:center;min-height:18px"></p>
+    <button class="suivant" id="cr-estimer" style="margin-top:0">Estimer ce bien →</button>
     <p class="aide">Le compte rendu est enregistré sur ce téléphone au fil de la saisie. Il contient des coordonnées de vendeurs : réserve-le à l'équipe.</p>
   </section>
 </main>
@@ -611,7 +686,6 @@ div.champ{margin-top:16px}
     <div class="etape-corps">
       <div id="m-liste"></div>
       <button class="suivant principal" id="m-ajouter">+ Ajouter une pièce</button>
-      <button class="suivant" id="m-effacer" style="color:var(--rouge)">Effacer le mesurage</button>
       <p class="aide">Mesure de mur à mur, en mètres. Le mesurage est enregistré sur ce téléphone au fil de la saisie.</p>
     </div>
   </section>
@@ -1042,7 +1116,7 @@ const qChips = (id, cb) => document.querySelectorAll('#' + id + ' button').forEa
   document.querySelectorAll('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); acqCalc(); });
 qChips('q-type', v => Q.neuf = v === 'neuf');
 qChips('q-primo', v => Q.primo = v === 'oui');
-qChips('q-mode', v => { Q.mode = v; $('q-prix-lbl').textContent = v === 'fai' ? 'Prix FAI' : 'Net vendeur'; });
+qChips('q-mode', v => { Q.mode = v; $('q-prix-lbl').textContent = { fai: 'Prix FAI', net: 'Net vendeur', budget: 'Budget total, frais de notaire inclus' }[v]; $('q-budget-aide').classList.toggle('cache', v !== 'budget'); });
 const fmt = el => { const c = el.value.replace(/\D/g, ''); el.value = c ? Number(c).toLocaleString('fr-FR') : ''; };
 ['q-fai', 'q-trav'].forEach(id => $(id).addEventListener('input', () => { fmt($(id)); acqCalc(); }));
 $('q-hono').addEventListener('input', () => { fmt($('q-hono')); Q.honoManuel = $('q-hono').value !== ''; acqCalc(); });
@@ -1057,20 +1131,32 @@ function honoDepuisFai(fai){
   const d = r.dessous || r.dessus; return { hono: fai - d.net, note: 'Aucun net vendeur exact pour ce prix : honoraires arrondis à l\'euro près. Tu peux les modifier.' };
 }
 
+/* Prix FAI maximum pour un budget frais de notaire inclus (barème et frais de notaire de l'onglet ; saisies manuelles si demandé) */
+function faiMax(budget, trav, o, avecSaisie){
+  const cout = f => { const h = avecSaisie && Q.honoManuel ? (lireNombre($('q-hono')) || 0) : honoDepuisFai(f).hono, net = f - h; if (net <= 0) return Infinity;
+    const fr = avecSaisie && Q.tauxManuel ? Math.round(net * (lireNombre($('q-taux')) || 0) / 100) : fraisNotaire(net, o).total; return f + fr + trav; };
+  let lo = 0, hi = budget;
+  while (hi - lo > 1){ const m = Math.floor((lo + hi) / 2); if (cout(m) <= budget) lo = m; else hi = m; }
+  let f = Math.floor(lo / 100) * 100;
+  while (f > 0 && cout(f) > budget) f -= 100;
+  return f > 0 ? f : 0;
+}
 function acqCalc(){
   $('q-bloc-primo').classList.toggle('cache', Q.neuf);
-  const prix = lireNombre($('q-fai')), trav = lireNombre($('q-trav')) || 0, R = $('q-resultat'), A = $('q-alerte');
+  let prix = lireNombre($('q-fai')); const trav = lireNombre($('q-trav')) || 0, R = $('q-resultat'), A = $('q-alerte'), budget = Q.mode === 'budget' ? prix : 0;
+  const o = { neuf: Q.neuf, primo: Q.primo && !Q.neuf, debours: Q.debours };
   $('q-reset').classList.toggle('cache', !Q.honoManuel); $('q-taux-reset').classList.toggle('cache', !Q.tauxManuel);
   if (!prix){ if (!Q.honoManuel) $('q-hono').value = ''; if (!Q.tauxManuel) $('q-taux').value = '';
-    ACQ = null; Fz.besoin = 0; finCalc(); R.innerHTML = `<div class="titre">Coût total d'acquisition</div><div class="vide">Saisis le ${Q.mode === 'fai' ? 'prix FAI' : 'net vendeur'}.</div>`; A.classList.add('cache'); return; }
+    ACQ = null; Fz.besoin = 0; finCalc(); R.innerHTML = `<div class="titre">${budget || Q.mode === 'budget' ? 'Prix maximum à rechercher' : 'Coût total d\'acquisition'}</div><div class="vide">Saisis ${{ fai: 'le prix FAI', net: 'le net vendeur', budget: 'le budget total' }[Q.mode]}.</div>`; A.classList.add('cache'); return; }
+  if (budget){ prix = faiMax(budget, trav, o, true);
+    if (!prix){ ACQ = null; Fz.besoin = 0; finCalc(); R.innerHTML = `<div class="titre">Prix maximum à rechercher</div><div class="vide ko">Ce budget ne couvre pas les frais${trav ? ' et les travaux' : ''}.</div>`; A.classList.add('cache'); return; } }
   let hono, fai, net;
   if (Q.honoManuel){ hono = lireNombre($('q-hono')) || 0; $('q-hono-aide').textContent = 'Honoraires modifiés à la main.'; }
-  else if (Q.mode === 'fai'){ const h = honoDepuisFai(prix); hono = h.hono; $('q-hono-aide').textContent = h.note; }
+  else if (Q.mode !== 'net'){ const h = honoDepuisFai(prix); hono = h.hono; $('q-hono-aide').textContent = h.note; }
   else { hono = depuisNet(prix, 0).hono; $('q-hono-aide').textContent = 'Calculés d\'après le barème. Tu peux les modifier.'; }
   if (!Q.honoManuel) $('q-hono').value = hono.toLocaleString('fr-FR');
-  if (Q.mode === 'fai'){ fai = prix; net = fai - hono; } else { net = prix; fai = net + hono; }
+  if (Q.mode === 'net'){ net = prix; fai = net + hono; } else { fai = prix; net = fai - hono; }
   if (net <= 0){ ACQ = null; Fz.besoin = 0; finCalc(); R.innerHTML = `<div class="titre">Coût total d'acquisition</div><div class="vide ko">Les honoraires dépassent le prix.</div>`; A.classList.add('cache'); return; }
-  const o = { neuf: Q.neuf, primo: Q.primo && !Q.neuf, debours: Q.debours };
   const n = fraisNotaire(net, o);
   let frais = n.total, detail;
   if (Q.tauxManuel){
@@ -1086,7 +1172,11 @@ function acqCalc(){
       ligne('dont CSI, débours et formalités', eur(n.csi + n.deb), 'Forfait estimé');
   }
   const total = fai + frais + trav; ACQ = { fai, net, hono, frais, trav, total }; Fz.besoin = total; finCalc();
-  R.innerHTML = `<div class="titre">Coût total d'acquisition</div><div class="grand">${eur(total)}</div>
+  R.innerHTML = budget ? `<div class="titre">Prix maximum à rechercher</div><div class="grand">${eur(fai)}</div>
+    <div class="legende">FAI, soit ${eur(net)} net vendeur · budget ${eur(budget)}, frais de notaire${trav ? ' et travaux' : ''} inclus</div>
+    <div class="lignes">${ligne('Prix FAI', eur(fai), 'Net vendeur ' + eur(net) + ' + honoraires ' + eur(hono))}
+    ${detail}${trav ? ligne('Travaux', eur(trav)) : ''}${ligne('Coût total', eur(total), budget - total ? 'Reste ' + eur(budget - total) + ' sur le budget (prix arrondi à la centaine)' : 'Budget utilisé en entier')}</div>`
+  : `<div class="titre">Coût total d'acquisition</div><div class="grand">${eur(total)}</div>
     <div class="legende">Prix FAI + frais de notaire${trav ? ' + travaux' : ''}</div>
     <div class="lignes">${ligne('Prix FAI', eur(fai), 'Net vendeur ' + eur(net) + ' + honoraires ' + eur(hono))}
     ${detail}${trav ? ligne('Travaux', eur(trav)) : ''}</div>`;
@@ -1173,7 +1263,6 @@ let pType = 'appart', pCoches = {};
 try { pCoches = JSON.parse(localStorage.getItem('calepin.pieces') || '{}'); } catch(e){}
 document.querySelectorAll('#p-type button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#p-type button').forEach(x => x.classList.toggle('on', x === b)); pType = b.dataset.v; D.type = pType; setChip('d-type', pType); piecesRender(); diagCalc(); });
-$('p-raz').onclick = e => { e.preventDefault(); pCoches = {}; try{localStorage.removeItem('calepin.pieces')}catch(e){}; piecesRender(); };
 function piecesRender(){
   const blocs = ['commun', pType]; let tot = 0, ok = 0;
   $('p-listes').innerHTML = blocs.map(k => { const g = PIECES[k];
@@ -1255,7 +1344,12 @@ const EST = {
     if (i('Anglet') >= 0) n[i('Anglet')] = b * 1.05; if (i('Biarritz') >= 0) n[i('Biarritz')] = b * 1.15; return n; })(),
   poidsAutreCommune: 0.35,
   filtreBas: 0.75, filtreHaut: 1.3, fourchette: 0.05,
-  rayonM: 150, maxM: 2500, demiVieMois: 24, toleranceSurface: 0.35, nbComparables: 40,  // rayonM : à 150 m une vente pèse ~2,7 fois moins qu'à la même adresse
+  rayonM: 150, maxM: 2500, demiVieMois: 24, toleranceSurface: 0.35, nbComparables: 40,
+  // Prix au m² selon la surface : chaque vente est ramenée à la surface du bien (m² × (surface du bien / surface vendue)^élasticité).
+  // Élasticités mesurées sur les ventes DVF du Pays basque, à emplacement égal (voisines à moins de 300 m) : appartements -0,11, maisons -0,16.
+  elasticiteSurface: [-0.11, -0.16],
+  // Ventes qui incluent une cave ou un parking : +4 % au m² en moyenne (mesuré sur DVF). Retiré pour ne pas compter deux fois le stationnement.
+  avecDependance: [4, 3.7],  // rayonM : à 150 m une vente pèse ~2,7 fois moins qu'à la même adresse
   niveaux: { 1: 5, 2: 0, 3: -3 },                               // maison : plain-pied recherché, 3 niveaux et plus moins pratique
   etage: { bas: -5, premier: -2, dernier: 5 },                 // % selon la position dans l'immeuble
   sansAscenseur: [0, 0, -3, -7, -12, -16, -20],                 // % selon l'étage (index = étage), 6e et plus : -20
@@ -1300,6 +1394,8 @@ function estimerRayon(o){ // o = {com, type, surf, pt, coefPct}
     const I = idx[v[3] + '_' + o.type] || idx['z' + o.type], sem = Math.min(I.length - 1, Math.floor(v[2] / 6));
     let m2 = v[5] / v[6] * I[I.length - 1] / I[sem];                         // ramené au marché de fin 2025
     if (v[3] !== o.com) m2 *= EST.niveauCommune[o.com] / EST.niveauCommune[v[3]];
+    m2 *= Math.pow(o.surf / v[6], EST.elasticiteSurface[o.type]);            // ramené à la surface du bien
+    if (v[10]) m2 /= 1 + EST.avecDependance[o.type] / 100;                    // sans la cave ou le parking vendus avec
     const w = Math.exp(-Math.max(0, d - 15) / EST.rayonM) * Math.exp(-mois / EST.demiVieMois)
             * Math.exp(-Math.abs(Math.log(v[6] / o.surf)) / EST.toleranceSurface) * (v[3] === o.com ? 1 : EST.poidsAutreCommune);
     cand.push({ v, d, mois, m2, w });
@@ -1667,6 +1763,7 @@ function rentaCalc(loyer){
 }
 document.addEventListener('click', e => { const a = e.target.closest('a[data-go]'); if (!a) return; e.preventDefault();
   if (a.dataset.go === 'acq' && a.textContent.includes('financement') && !$('f-bloc').classList.contains('ouverte')) $('f-tete').click();
+  if (a.dataset.go === 'acq') aSub = 'budget';
   montrer(a.dataset.go); });
 $('l-regles').innerHTML = [
   ['Encadrement des loyers', 'Il s\'applique dans 24 communes de l\'Agglomération Pays basque aux baux de résidence principale (vide, meublé, colocation, bail mobilité) signés ou renouvelés. Le loyer hors charges ne doit pas dépasser le loyer de référence majoré ; le bail doit indiquer le loyer de référence et le loyer de référence majoré. Le Parlement a prolongé l\'expérimentation jusqu\'en novembre 2028 (vote définitif le 19/11/2026).'],
@@ -1744,9 +1841,7 @@ function mesCalc(){
     ${piecesOrdonnees().map(p => ligne(echap(p.nom), m2(surfPiece(p)), [M.duplex ? 'Niveau ' + (p.niv || 1) : '', MES_CAT[p.type] === 'hab' ? '' : MES_CAT[p.type] === 'carrez' ? 'Carrez seulement' : 'Annexe'].filter(Boolean).join(' · '))).join('')}</div>
     <button class="suivant" id="m-utiliser" style="background:#fff;color:#141A26;border-color:#fff">Utiliser dans l'estimation et la location</button>
     <p class="legende" id="m-msg" style="margin-top:10px;text-align:center"></p>
-    <div class="actions-projet"><button class="suivant${peutEnregistrer() ? '' : ' cache'}" data-mes="export" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Exporter en PDF</button>
-    <button class="suivant" data-mes="copier" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Copier le récapitulatif</button>
-    <p class="legende" data-msg style="text-align:center;margin-top:8px;min-height:16px"></p></div>`;
+`;
 }
 $('m-ajouter').onclick = () => { M.pieces.push({ type: 'Pièce', nom: nomAuto('Pièce'), r: [['', '', 1]], niv: M.duplex ? planNiv : 1 }); mesSauver(); mesRender();
   const d = document.querySelector('#m-liste .mp:last-child input[data-k="0"]'); if (d) d.focus(); };
@@ -1776,9 +1871,6 @@ $('m-liste').addEventListener('click', e => {
   mesSauver(); mesRender();
   if (b.dataset.a === 'rect' || b.dataset.a === 'ded'){ const d = document.querySelector(`#m-liste .mp[data-i="${i}"] .mp-r:last-of-type input`); if (d) d.focus(); }
 });
-$('m-effacer').onclick = e => { const b = e.currentTarget;
-  if (!b.dataset.arme){ b.dataset.arme = '1'; b.textContent = 'Toucher encore pour tout effacer'; setTimeout(() => { delete b.dataset.arme; b.textContent = 'Effacer le mesurage'; }, 3500); return; }
-  delete b.dataset.arme; b.textContent = 'Effacer le mesurage'; M = { pieces: [] }; mesSauver(); mesRender(); };
 document.addEventListener('click', e => { if (!e.target.closest('#m-utiliser')) return;
   const t = totauxMesure(M), appart = E.type === 0, f = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
   const est = appart ? t.carrez : t.hab;
@@ -1887,12 +1979,12 @@ $('plan-ranger').onclick = e => { const b = e.currentTarget;
 planRender();
 
 /* ================= EXPORT ET RÉINITIALISATION DU PROJET ================= */
-const ACTIONS_HTML = `<section class="carte actions-projet">
-  <button class="suivant principal" data-act="export" style="margin-top:0">Exporter le projet en PDF</button>
+const ACTIONS_HTML = `<section class="carte actions-page">
+  <button class="suivant principal" data-act="export" style="margin-top:0">Exporter en PDF</button>
   <button class="suivant" data-act="copier">Copier le récapitulatif</button>
-  <button class="suivant" data-act="reset" style="color:var(--rouge)">Réinitialiser</button>
+  <button class="suivant" data-act="reset" style="color:var(--rouge)">Vider la page</button>
   <p class="aide" data-msg style="text-align:center;min-height:18px"></p></section>`;
-['sec-acq', 'sec-loc'].forEach(id => $(id).insertAdjacentHTML('beforeend', ACTIONS_HTML));
+['sec-frais', 'sec-cr', 'sec-mes', 'sec-acq', 'sec-dec', 'sec-diags', 'sec-pieces', 'sec-pv', 'sec-est', 'sec-loc'].forEach(id => $(id).insertAdjacentHTML('beforeend', ACTIONS_HTML));
 try { if (window.claude && claude.use) claude.use('downloads').then(d => { telechargements = d; majActions(); }).catch(() => {}); } catch (e) {}
 var horsClaude = !window.claude; // app hébergée : partage natif ou téléchargement
 function peutEnregistrer(){ return !!telechargements || horsClaude; }
@@ -1906,7 +1998,7 @@ async function enregistrerFichier(nom, blob){
   const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = nom; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 30000); return { status: 'saved' };
 }
-function majActions(){ document.querySelectorAll('[data-act=export],[data-mes=export]').forEach(b => b.classList.toggle('cache', !peutEnregistrer())); }
+function majActions(){ document.querySelectorAll('[data-act=export]').forEach(b => b.classList.toggle('cache', !peutEnregistrer())); }
 majActions();
 
 const txt = x => String(x).replace(/[  ]/g, ' ').replace(/−/g, '-').replace(/[–—]/g, '-');
@@ -1985,7 +2077,7 @@ function pdfPied(doc){
   const n = doc.getNumberOfPages();
   for (let i = 1; i <= n; i++){ doc.setPage(i); doc.setFont('InterTight', 'normal'); doc.setFontSize(8); doc.setTextColor(...PDFC.gris); doc.text(i + ' / ' + n, 190, 289, { align: 'right' }); }
 }
-function recapPDF(S, titre = 'Projet immobilier', mention = MENTION){
+function recapPDF(S, titre = 'Projet immobilier', mention = MENTION, avecMesurage = true){
   const doc = pdfNouveau(), X = 20, W = 170, { encre, gris, bleu } = PDFC;
   let y = pdfEntete(doc, titre);
   const saut = () => { doc.addPage(); y = pdfEntete(doc, ''); };
@@ -2000,7 +2092,7 @@ function recapPDF(S, titre = 'Projet immobilier', mention = MENTION){
         doc.setFont('InterTight', 'normal'); doc.setFontSize(11); doc.setTextColor(...encre); doc.text(lg, X, y); y += (lg.length - 1) * 5; continue;
       }
       if (y > 276) saut();
-      const fort = /^(Coût total|Mensualité|Rentabilité brute|Cash-flow|Surface habitable)/.test(a), lignes = doc.splitTextToSize(txt(b), 95);
+      const fort = /^(Coût total|Mensualité|Rentabilité brute|Cash-flow|Surface habitable|Valeur estimée|Prix FAI|Coût estimé|Reste au vendeur)/.test(a), lignes = doc.splitTextToSize(txt(b), 95);
       y += 6.5; doc.setDrawColor(...PDFC.trait); doc.setLineWidth(0.2); doc.line(X, y - 4.6, X + W, y - 4.6);
       doc.setFontSize(11); doc.setFont('InterTight', fort ? 'bold' : 'normal'); doc.setTextColor(...(fort ? encre : gris)); doc.text(txt(a), X, y);
       if (a === 'DPE' && DPE_COUL[b]) pdfDpe(doc, b, X + W, y);
@@ -2010,7 +2102,7 @@ function recapPDF(S, titre = 'Projet immobilier', mention = MENTION){
   }
   doc.setFont('InterTight', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...gris);
   if (mention){ if (y > 272) saut(); doc.text(doc.splitTextToSize(txt(mention), W), X, Math.max(y, 268)); }
-  if (M.pieces.length) pageMesurage(doc);
+  if (avecMesurage && M.pieces.length) pageMesurage(doc);
   pdfPied(doc);
   return doc.output('blob');
 }
@@ -2064,38 +2156,105 @@ function dessinerBlocs(doc, bl, X, Y, k){
     doc.setFont('InterTight', 'normal'); doc.setFontSize(fs * 0.85); doc.setTextColor(...PDFC.gris); doc.text(txt(m2(surfPiece(b.p))), cx, cy + fs * 0.42, { align: 'center' }); });
 }
 function msgProjet(sec, t){ const p = document.querySelector('#' + sec + ' [data-msg]'); if (p) p.textContent = t; }
+
+/* Récapitulatif d'une page lu à l'écran : ce qui est saisi, puis les cartes de résultat */
+const texteNet = el => (el ? el.textContent : '').replace(/\s+/g, ' ').trim();
+const masque = el => !!el.closest('.cache:not(main)');
+const LIB_SEG = { 'e-type': 'Type de bien', 'd-type': 'Type de bien', 'l-type': 'Type de bien', 'modes': 'Calcul', 'q-mode': 'Point de départ', 'p-type': 'Type de bien' };
+function libelle(el){ if (LIB_SEG[el.id]) return LIB_SEG[el.id]; const c = el.closest('label, .champ, .coef'); if (!c) return ''; const s = c.querySelector('.lbl') || c.querySelector(':scope > span'); return s ? texteNet(s) : ''; }
+function sectionsPage(id){
+  const main = $(id), saisie = [], S = [];
+  main.querySelectorAll('input, .chips, .seg').forEach(el => {
+    if (masque(el) || el.closest('.resultat, .actions-page, .piece, #p-listes, [data-pas-pdf]')) return;
+    if (el.matches('.chips, .seg')){ const on = [...el.querySelectorAll(':scope > button.on')].map(texteNet).filter(Boolean); if (on.length) saisie.push([libelle(el), on.join(', ')]); return; }
+    if (el.type === 'checkbox' || el.type === 'radio' || !el.value.trim()) return;
+    const u = el.parentElement.querySelector('em'), val = el.type === 'date' ? el.value.split('-').reverse().join('/') : el.value.trim();
+    saisie.push([libelle(el), val + (u ? ' ' + texteNet(u) : '')]);
+  });
+  if (saisie.length) S.push(['Informations saisies', saisie]);
+  main.querySelectorAll('.carte').forEach(c => {
+    if (masque(c) || c.matches('.actions-page')) return;
+    const titre = texteNet(c.querySelector('.titre')), L = [], g = c.querySelector('.grand');
+    if (g && !masque(g)){ L.push([titre, texteNet(g)]); const lg = c.querySelector('.legende'); if (lg && texteNet(lg)) L.push(['', texteNet(lg)]); }
+    const j = c.querySelector('.jauge'); if (j){ const s = j.previousElementSibling; L.push([titre, texteNet(s && s.querySelector('b')) + ' · ' + texteNet(s && s.querySelector('span'))]);
+      const a = c.querySelector('.aide'); if (a) L.push(['', texteNet(a)]); }
+    c.querySelectorAll('.comp').forEach(d => { const [g1, d1] = d.children; if (!g1 || !d1) return;
+      L.push([texteNet(g1.firstChild) + ' · ' + texteNet(g1.querySelector('span')), texteNet(d1.querySelector('b')) + ' · ' + texteNet(d1.querySelector('span'))]); });
+    c.querySelectorAll('.ligne').forEach(l => { if (masque(l)) return; const sp = l.querySelector('span'); if (!sp) return;
+      const x = sp.cloneNode(true), det = x.querySelector('.det'); if (det) det.remove();
+      L.push([texteNet(x) + (det ? ' (' + texteNet(det) + ')' : ''), texteNet(l.querySelector('b'))]); });
+    c.querySelectorAll('.diag').forEach(d => { if (masque(d)) return; L.push([texteNet(d.querySelector('.nom span')), texteNet(d.querySelector('.nom small'))]); });
+    c.querySelectorAll('.piece').forEach(d => { const x = d.querySelector('.txt').cloneNode(true); x.querySelectorAll('small').forEach(s => s.remove());
+      L.push([texteNet(x), d.classList.contains('on') ? 'Reçu' : 'À fournir']); });
+    const ok = L.filter(([a, b]) => a || b); if (ok.length) S.push([titre || 'Résultat', ok]);
+  });
+  return S;
+}
+/* Pages sans sauvegarde : « Vider » revient à l'état du chargement */
+function photoPage(id){ const m = $(id); return { v: [...m.querySelectorAll('input, textarea')].map(i => [i, i.type === 'checkbox' ? i.checked : i.value]), on: [...m.querySelectorAll('button')].map(b => [b, b.classList.contains('on')]) }; }
+function remettrePage(p){ p.v.forEach(([i, v]) => { if (i.type === 'checkbox') i.checked = v; else i.value = v; }); p.on.forEach(([b, o]) => b.classList.toggle('on', o)); }
+const PHOTO = {}, ETAT0 = { D: { ...D }, V: { ...V } };
+['sec-diags', 'sec-pv'].forEach(id => PHOTO[id] = photoPage(id));
+function clic(id, v){ const x = document.querySelector('#' + id + ' button[data-v="' + v + '"]'); if (x) x.click(); }
+const nomFichier = t => t.replace(/[\\/:*?"<>|]/g, '').slice(0, 60) + '.pdf';
+const dateFichier = () => new Date().toLocaleDateString('fr-FR').replace(/\//g, '-');
+const PAGES = {
+  'sec-frais': { titre: 'Honoraires et prix', fichier: () => 'Honoraires ' + dateFichier(), mention: 'Calcul indicatif selon le barème de l\'agence.', vide: 'Saisis d\'abord un prix.',
+    vider(){ ['net', 'fai', 'remise'].forEach(id => $(id).value = ''); remise = 0; calculer(); return 'Page vidée.'; } },
+  'sec-cr': { titre: 'Compte rendu d\'estimation', mention: 'Document interne à l\'agence : contient des données personnelles du vendeur.', avecMesurage: true,
+    fichier: () => 'Compte rendu ' + (CR.vendeur || bienLignes()[0] && bienLignes()[0][1] || 'bien'), sections: () => crSections(), vide: 'Le compte rendu est vide.',
+    confirmer: 'Toucher encore : compte rendu, mesurage et estimation effacés',
+    vider(){ CR = CR_VIDE(); crSauver(); M = { pieces: [] }; mesSauver(); mesRender();
+      E.revele = false; estRestaurer(EST_DEFAUT); estSauver(); ouvrirEtape(1); crRemplir(); window.scrollTo(0, 0); return 'Compte rendu, mesurage et estimation remis à zéro.'; } },
+  'sec-mes': { avecMesurage: true, vide: 'Ajoute d\'abord une pièce.', export: () => M.pieces.length ? exportMesure() : null,
+    vider(){ M = { pieces: [] }; mesSauver(); mesRender(); return 'Mesurage effacé.'; } },
+  'sec-acq': { titre: 'Projet immobilier', fichier: () => 'Projet immobilier ' + dateFichier(), mention: MENTION, avecMesurage: true, sections: () => recapProjet(), vide: 'Saisis d\'abord un prix ou un mesurage.',
+    vider(){ ['q-fai', 'q-hono', 'q-taux', 'q-trav', 'f-apport', 'f-revenus'].forEach(id => $(id).value = '');
+      $('f-assu').value = '0,30'; Q.honoManuel = false; Q.tauxManuel = false; Fz.tauxManuel = false;
+      clic('q-mode', 'fai'); clic('q-type', 'ancien'); clic('q-primo', 'non'); clic('f-duree', '25');
+      acqCalc(); locCalc(); return 'Acquisition et financement remis à zéro.'; } },
+  'sec-dec': { titre: 'Découverte acquéreur', mention: 'Document interne à l\'agence : contient des données personnelles de l\'acquéreur.',
+    fichier: () => 'Découverte ' + (DA.nom || dateFichier()), sections: () => daSections(), vide: 'La découverte est vide.',
+    vider(){ DA = DA_VIDE(); daSauver(); daRemplir(); DA_BLOCS.forEach((b, i) => b.el.classList.toggle('ouverte', i === 0)); window.scrollTo(0, 0); return 'Découverte remise à zéro.'; } },
+  'sec-loc': { titre: 'Projet immobilier', fichier: () => 'Projet immobilier ' + dateFichier(), mention: MENTION, avecMesurage: true, sections: () => recapProjet(), vide: 'Saisis d\'abord un loyer ou un prix.',
+    vider(){ ['l-num', 'l-rue', 'l-surf', 'l-loyer', 'l-charges', 'l-tf', 'l-pno', 'l-gestion', 'l-vac'].forEach(id => $(id).value = '');
+      $('l-com').value = 'Bayonne'; L.com = DVF.c.indexOf('Bayonne'); L.comOk = true; lRemplirRues();
+      clic('l-type', 'a'); clic('l-pieces', '2'); clic('l-meuble', 'V'); clic('l-epo', ''); clic('l-dpe', 'D'); locCalc(); return 'Location remise à zéro.'; } },
+  'sec-diags': { titre: 'Diagnostics', fichier: () => 'Diagnostics ' + dateFichier(), mention: 'Coûts indicatifs, à confirmer par le diagnostiqueur.', vide: 'Rien à exporter.',
+    vider(){ remettrePage(PHOTO['sec-diags']); Object.assign(D, ETAT0.D); pType = D.type; setChip('p-type', pType); piecesRender(); diagCalc(); return 'Page vidée.'; } },
+  'sec-pieces': { titre: 'Documents à réunir', fichier: () => 'Documents ' + dateFichier(), mention: '', vide: 'Rien à exporter.',
+    vider(){ pCoches = {}; try { localStorage.removeItem('calepin.pieces'); } catch (e) {} piecesRender(); return 'Tout est décoché.'; } },
+  'sec-pv': { titre: 'Plus-value', fichier: () => 'Plus-value ' + dateFichier(), mention: 'Calcul indicatif pour un vendeur seul, à faire confirmer par le notaire.', vide: 'Saisis d\'abord les prix et la date d\'achat.',
+    vider(){ remettrePage(PHOTO['sec-pv']); Object.assign(V, ETAT0.V); pvCalc(); return 'Page vidée.'; } },
+  'sec-est': { titre: 'Estimation', fichier: () => 'Estimation ' + dateFichier(), mention: 'Estimation indicative fondée sur les ventes publiées (DVF), à confronter à la connaissance du terrain.', vide: 'Lance d\'abord l\'estimation.',
+    confirmer: 'Toucher encore : le bien est aussi effacé du compte rendu',
+    vider(){ E.revele = false; estRestaurer(EST_DEFAUT); estSauver(); ouvrirEtape(1); crRemplir(); window.scrollTo(0, 0); return 'Estimation remise à zéro.'; } },
+};
+function contenuPage(zone){ const P = PAGES[zone];
+  if (P.export) return P.export();
+  const S = P.sections ? P.sections() : sectionsPage(zone);
+  return S && S.length ? { S, titre: P.titre, mention: P.mention, fichier: P.fichier() } : null; }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return; e.preventDefault();
-  const zone = b.closest('main').id, act = b.dataset.act;
+  const zone = b.closest('main').id, act = b.dataset.act, P = PAGES[zone], msg = t => msgProjet(zone, t);
   if (act === 'reset'){
-    if (!b.dataset.arme){ b.dataset.arme = '1'; b.textContent = 'Toucher encore pour tout effacer'; setTimeout(() => { delete b.dataset.arme; b.textContent = 'Réinitialiser'; }, 3500); return; }
-    delete b.dataset.arme; b.textContent = 'Réinitialiser'; reinitialiserProjet(); msgProjet(zone, 'Acquéreur, financement et location remis à zéro.'); return;
+    if (!b.dataset.arme){ b.dataset.arme = '1'; b.textContent = P.confirmer || 'Toucher encore pour vider la page';
+      setTimeout(() => { delete b.dataset.arme; b.textContent = 'Vider la page'; }, 3500); return; }
+    delete b.dataset.arme; b.textContent = 'Vider la page'; msg(P.vider()); return;
   }
-  const S = recapProjet();
-  if (!S){ msgProjet(zone, 'Rien à exporter : saisis d\'abord un prix ou un mesurage.'); return; }
+  if (zone === 'sec-est' && !E.revele){ msg(P.vide); return; }
+  const x = contenuPage(zone); if (!x){ msg(P.vide); return; }
   if (act === 'copier'){
-    try { await navigator.clipboard.writeText(recapTexte(S)); msgProjet(zone, 'Récapitulatif copié : colle-le dans un message ou un e-mail.'); }
-    catch (err){ msgProjet(zone, 'La copie est bloquée dans cet affichage.'); }
+    try { await navigator.clipboard.writeText(recapTexte(x.S, x.titre, x.mention)); msg('Récapitulatif copié : colle-le dans un message ou un e-mail.'); }
+    catch (err){ msg('La copie est bloquée dans cet affichage.'); }
     return;
   }
-  if (act === 'export'){
-    if (!peutEnregistrer()){ msgProjet(zone, 'Le téléchargement n\'est pas disponible ici : utilise « Copier le récapitulatif ».'); return; }
-    msgProjet(zone, 'Préparation du PDF…');
-    try { await chargerJsPDF(); } catch (err){ msgProjet(zone, 'Pas de connexion pour créer le PDF : utilise « Copier le récapitulatif ».'); return; }
-    try { await enregistrerFichier('Projet immobilier ' + new Date().toLocaleDateString('fr-FR').replace(/\//g, '-') + '.pdf', recapPDF(S)); msgProjet(zone, 'PDF enregistré.'); }
-    catch (err){ msgProjet(zone, err && err.code === 'declined' ? '' : 'Le PDF n\'a pas pu être enregistré.'); }
-  }
+  if (!peutEnregistrer()){ msg('Le téléchargement n\'est pas disponible ici : utilise « Copier le récapitulatif ».'); return; }
+  msg('Préparation du PDF…');
+  try { await chargerJsPDF(); } catch (err){ msg('Pas de connexion pour créer le PDF : utilise « Copier le récapitulatif ».'); return; }
+  try { await enregistrerFichier(nomFichier(x.fichier), recapPDF(x.S, x.titre, x.mention, !!P.avecMesurage)); msg('PDF enregistré.'); }
+  catch (err){ msg(err && err.code === 'declined' ? '' : 'Le PDF n\'a pas pu être enregistré.'); }
 });
-function reinitialiserProjet(){
-  const clic = (id, v) => { const x = document.querySelector('#' + id + ' button[data-v="' + v + '"]'); if (x) x.click(); };
-  ['q-fai', 'q-hono', 'q-taux', 'q-trav', 'f-apport', 'f-revenus', 'l-num', 'l-rue', 'l-surf', 'l-loyer', 'l-charges', 'l-tf', 'l-pno', 'l-gestion', 'l-vac'].forEach(id => $(id).value = '');
-  $('f-assu').value = '0,30'; Q.honoManuel = false; Q.tauxManuel = false; Fz.tauxManuel = false;
-  clic('q-mode', 'fai'); clic('q-type', 'ancien'); clic('q-primo', 'non');
-  const d = document.querySelector('#f-duree button[data-v="25"]'); if (d) d.click();
-  $('l-com').value = 'Bayonne'; L.com = DVF.c.indexOf('Bayonne'); L.comOk = true; lRemplirRues();
-  clic('l-type', 'a'); clic('l-pieces', '2'); clic('l-meuble', 'V'); clic('l-epo', ''); clic('l-dpe', 'D');
-  acqCalc(); locCalc();
-}
 
 /* ================= ESTIMATION : SAUVEGARDE DE LA SAISIE ================= */
 function estEtat(){
@@ -2224,7 +2383,7 @@ function crSections(){
   if (v('notes').trim()) S.push(['Notes', [['', v('notes').trim(), 'bloc']]]);
   return S;
 }
-function crMsg(t){ $('cr-msg').textContent = t; }
+function crMsg(t){ msgProjet('sec-cr', t); }
 $('cr-estimer').onclick = () => { if (!E.revele) $('e-lancer').click(); montrer('est'); setTimeout(() => $('e-resultat').scrollIntoView({ block: 'start' }), 50); };
 document.addEventListener('click', e => {
   if (e.target.closest('[data-go-est]')){ e.preventDefault(); montrer('est'); ouvrirEtape(1); }
@@ -2235,24 +2394,6 @@ $('cr-pv').onclick = () => {
   if (CR.dateAchat){ $('v-date').value = CR.dateAchat; $('v-date').dispatchEvent(new Event('input')); }
   const pc = CR.prixConseille || CR.prixSouhaite; if (pc && !$('v-prix').value){ $('v-prix').value = pc; $('v-prix').dispatchEvent(new Event('input')); }
   vSub = 'pv'; montrer('vendeur');
-};
-$('cr-copier').onclick = async () => { const S = crSections(); if (!S.length){ crMsg('Le compte rendu est vide.'); return; }
-  try { await navigator.clipboard.writeText(recapTexte(S, 'Compte rendu de rendez-vous d\'estimation', '')); crMsg('Compte rendu copié.'); } catch (err){ crMsg('La copie est bloquée dans cet affichage.'); } };
-$('cr-export').onclick = async () => {
-  const S = crSections(); if (!S.length){ crMsg('Le compte rendu est vide.'); return; }
-  if (!peutEnregistrer()){ crMsg('Le téléchargement n\'est pas disponible ici : utilise « Copier le compte rendu ».'); return; }
-  crMsg('Préparation du PDF…');
-  try { await chargerJsPDF(); } catch (err){ crMsg('Pas de connexion pour créer le PDF : utilise « Copier le compte rendu ».'); return; }
-  const nom = (CR.vendeur || bienLignes()[0] && bienLignes()[0][1] || 'bien').replace(/[\\/:*?"<>|]/g, '').slice(0, 60);
-  try { await enregistrerFichier('Compte rendu ' + nom + '.pdf', recapPDF(S, 'Compte rendu d\'estimation', 'Document interne à l\'agence : contient des données personnelles du vendeur.')); crMsg('PDF enregistré.'); }
-  catch (err){ crMsg(err && err.code === 'declined' ? '' : 'Le PDF n\'a pas pu être enregistré.'); }
-};
-$('cr-nouveau').onclick = e => { const b = e.currentTarget;
-  if (!b.dataset.arme){ b.dataset.arme = '1'; b.textContent = 'Toucher encore : tout le rendez-vous sera effacé'; setTimeout(() => { delete b.dataset.arme; b.textContent = 'Nouveau compte rendu'; }, 3500); return; }
-  delete b.dataset.arme; b.textContent = 'Nouveau compte rendu';
-  CR = CR_VIDE(); crSauver(); M = { pieces: [] }; mesSauver(); mesRender();
-  E.revele = false; estRestaurer(EST_DEFAUT); estSauver(); ouvrirEtape(1);
-  crRemplir(); crMsg('Compte rendu, mesurage et saisie de l\'estimation remis à zéro.'); window.scrollTo(0, 0);
 };
 
 /* Compte rendu en blocs repliables, avec un résumé de ce qui est saisi */
@@ -2287,7 +2428,6 @@ function crOuvrir(i, defiler){
     const corps = document.createElement('div'); corps.className = 'etape-corps'; while (sec.firstChild) corps.appendChild(sec.firstChild);
     const tete = document.createElement('button'); tete.className = 'etape-tete';
     tete.innerHTML = `<span class="etape-num">${i + 1}</span><span class="etape-txt"><b>${nom.replace(/^./, c => c.toUpperCase()).replace(/^(.)(.*)$/, (m, a, b) => a + b.toLowerCase())}</b><small></small></span><span class="etape-chev">▾</span>`;
-    if (i < sections.length - 1){ const suite = document.createElement('button'); suite.className = 'suivant'; suite.textContent = 'Continuer'; suite.onclick = e => { e.preventDefault(); crOuvrir(i + 1, true); }; corps.appendChild(suite); }
     sec.classList.add('etape'); sec.append(tete, corps);
     tete.onclick = e => { e.preventDefault(); crOuvrir(i, false); };
     CR_BLOCS.push({ el: sec, cle: cles[i] });
@@ -2295,6 +2435,87 @@ function crOuvrir(i, defiler){
   if (CR_BLOCS[0]) CR_BLOCS[0].el.classList.add('ouverte');
 })();
 crRemplir();
+
+/* ================= DÉCOUVERTE ACQUÉREUR ================= */
+const DA_VIDE = () => ({ date: new Date().toISOString().slice(0, 10), criteres: [] });
+let DA = DA_VIDE();
+try { const x = JSON.parse(localStorage.getItem('calepin.dec') || 'null'); if (x) DA = Object.assign(DA_VIDE(), x); } catch (e) {}
+function daSauver(){ try { localStorage.setItem('calepin.dec', JSON.stringify(DA)); } catch (e) {} }
+function daRemplir(){
+  document.querySelectorAll('#sec-dec [data-da]').forEach(el => { const v = DA[el.dataset.da]; el.value = v === undefined ? '' : v; });
+  document.querySelectorAll('#sec-dec [data-dac]').forEach(g => g.querySelectorAll('button').forEach(b => b.classList.toggle('on', DA[g.dataset.dac] === b.dataset.v)));
+  document.querySelectorAll('#sec-dec [data-dacm]').forEach(g => g.querySelectorAll('button').forEach(b => b.classList.toggle('on', (DA[g.dataset.dacm] || []).includes(b.dataset.v))));
+  daBlocsMaj();
+}
+document.querySelectorAll('#sec-dec [data-da]').forEach(el => el.addEventListener('input', () => {
+  if (el.hasAttribute('data-num')) fmt(el);
+  DA[el.dataset.da] = el.value; daSauver(); daBlocsMaj(); }));
+document.querySelectorAll('#sec-dec [data-dac]').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault();
+  const k = g.dataset.dac; DA[k] = DA[k] === b.dataset.v ? '' : b.dataset.v; // un 2e appui désélectionne
+  g.querySelectorAll('button').forEach(x => x.classList.toggle('on', DA[k] === x.dataset.v)); daSauver(); daBlocsMaj(); }));
+document.querySelectorAll('#sec-dec [data-dacm]').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault();
+  const k = g.dataset.dacm, L = DA[k] = DA[k] || [], i = L.indexOf(b.dataset.v);
+  if (i >= 0) L.splice(i, 1); else L.push(b.dataset.v);
+  b.classList.toggle('on', i < 0); daSauver(); daBlocsMaj(); }));
+const daDate = d => d ? new Date(d + 'T12:00').toLocaleDateString('fr-FR') : '';
+const daEur = k => DA[k] ? DA[k] + ' €' : '';
+function daSections(){
+  const v = k => String(DA[k] || '').trim(), S = [], bloc = (t, L) => { L = L.filter(x => x[1]); if (L.length) S.push([t, L]); };
+  bloc('Contact', [['Date de la découverte', daDate(v('date'))], ['Acquéreur(s)', v('nom')], ['Téléphone', v('tel')], ['E-mail', v('email')], ['Origine du contact', v('origine')]]);
+  bloc('Situation', [['Composition du foyer', v('foyer')], ['Profession(s)', v('profession')], ['Logement actuel', v('logement')], ['Bien à vendre', v('bienAVendre')]]);
+  bloc('Recherche', [['Projet', v('projet')], ['Type de bien', v('type')], ['Secteurs', v('secteurs')], ['Typologie minimum', v('typo')], ['Surface minimum', v('surface') ? v('surface') + ' m²' : ''],
+    ['Critères', (DA.criteres || []).join(', ')], ['Travaux acceptés', v('travaux')], ['Indispensable', v('indispensable'), 'bloc'], ['Rédhibitoire', v('redhibitoire'), 'bloc']]);
+  const b = daBudget();
+  bloc('Budget et financement', [['Budget total, frais de notaire inclus', daEur('budget')], ['soit un prix maximum de', b ? eur(b.fai) + ' FAI (' + eur(b.net) + ' net vendeur)' : ''],
+    ['Apport', daEur('apport')], ['Revenus nets mensuels', daEur('revenus')], ['Financement', v('financement')], ['Où en est le financement', v('banque')], ['Doit vendre avant d\'acheter', v('venteAvant')]]);
+  bloc('Motivation', [['Délai', v('delai')], ['Cherche depuis', v('depuis')], ['Pourquoi ce projet', v('motif')], ['Biens visités, offres faites', v('visites'), 'bloc']]);
+  bloc('Avis de l\'agent', [['Projet', v('serieux')], ['Biens à lui proposer', v('aProposer'), 'bloc'], ['Prochaine étape', v('suite')]]);
+  if (v('notes')) S.push(['Notes', [['', v('notes'), 'bloc']]]);
+  return S;
+}
+/* Prix maximum pour le budget saisi, avec le barème et les frais de notaire de l'onglet Budget (ancien ou neuf, primo-accédant) */
+function daBudget(){
+  const bu = lireNombre({ value: String(DA.budget || '').replace(/\s/g, '') });
+  if (!bu) return null;
+  const f = faiMax(bu, 0, { neuf: Q.neuf, primo: Q.primo && !Q.neuf, debours: Q.debours }, false); if (!f) return null;
+  return { fai: f, net: f - honoDepuisFai(f).hono };
+}
+function daResumes(){
+  const v = k => String(DA[k] || '').trim(), b = daBudget();
+  return {
+    contact: [v('nom'), v('origine'), daDate(v('date'))].filter(Boolean).join(' · '),
+    situation: [v('foyer'), v('logement')].filter(Boolean).join(' · '),
+    recherche: [v('type'), v('typo') ? v('typo') + ' min.' : '', v('secteurs'), (DA.criteres || []).length ? DA.criteres.length + ' critère' + (DA.criteres.length > 1 ? 's' : '') : ''].filter(Boolean).join(' · '),
+    budget: [v('budget') ? 'Budget ' + v('budget') + ' €' : '', b ? 'prix max ' + eur(b.fai) : '', v('banque')].filter(Boolean).join(' · '),
+    motivation: [v('delai'), v('motif')].filter(Boolean).join(' · '),
+    avis: [v('serieux'), v('suite')].filter(Boolean).join(' · '),
+    notes: v('notes').replace(/\s+/g, ' ').slice(0, 60)
+  };
+}
+const DA_BLOCS = [];
+function daBlocsMaj(){
+  const r = daResumes();
+  DA_BLOCS.forEach(b => { const t = r[b.cle]; b.el.querySelector('.etape-txt small').textContent = t || 'À remplir'; b.el.classList.toggle('faite', !!t); });
+}
+(function(){
+  const cles = ['contact', 'situation', 'recherche', 'budget', 'motivation', 'avis', 'notes'];
+  [...document.querySelectorAll('#sec-dec > section.carte')].filter(x => x.querySelector(':scope > .titre')).forEach((sec, i) => {
+    const titre = sec.querySelector(':scope > .titre'), nom = titre.textContent; titre.remove();
+    const corps = document.createElement('div'); corps.className = 'etape-corps'; while (sec.firstChild) corps.appendChild(sec.firstChild);
+    const tete = document.createElement('button'); tete.className = 'etape-tete';
+    tete.innerHTML = `<span class="etape-num">${i + 1}</span><span class="etape-txt"><b>${nom}</b><small></small></span><span class="etape-chev">▾</span>`;
+    sec.classList.add('etape'); sec.append(tete, corps);
+    tete.onclick = e => { e.preventDefault(); sec.classList.toggle('ouverte'); };
+    DA_BLOCS.push({ el: sec, cle: cles[i] });
+  });
+  if (DA_BLOCS[0]) DA_BLOCS[0].el.classList.add('ouverte');
+})();
+/* Vers l'onglet Budget : budget, apport et revenus repris */
+$('da-budget').onclick = e => { e.preventDefault();
+  clic('q-mode', 'budget');
+  $('q-fai').value = DA.budget || ''; $('f-apport').value = DA.apport || ''; $('f-revenus').value = DA.revenus || '';
+  acqCalc(); finCalc(); aSub = 'budget'; montrer('acq'); };
+daRemplir();
 
 /* ================= CHOIX ÉQUILIBRÉS ================= */
 /* Un groupe de choix qui déborde d'une ligne passe en grille : même nombre de choix par ligne, largeurs égales. */
@@ -2329,32 +2550,23 @@ function exportMesure(){
   const t = totauxMesure(M);
   return { S: [['Surfaces mesurées (indicatif)', [['Surface habitable', m2(t.hab)], ['Surface Carrez', m2(t.carrez)], ...(t.annexe ? [['Annexes', m2(t.annexe)]] : []), ...lignesPieces()]]], titre: 'Mesurage', mention: '', fichier: 'Mesurage' };
 }
-document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-mes]'); if (!b) return; e.preventDefault();
-  const msg = t => { const p = document.querySelector('#m-resultat [data-msg]'); if (p) p.textContent = t; }, x = exportMesure();
-  if (b.dataset.mes === 'copier'){ try { await navigator.clipboard.writeText(recapTexte(x.S, x.titre, x.mention)); msg(crRempli() ? 'Compte rendu copié, avec le mesurage.' : 'Mesurage copié.'); } catch (err){ msg('La copie est bloquée dans cet affichage.'); } return; }
-  if (!peutEnregistrer()){ msg('Le téléchargement n\'est pas disponible ici.'); return; }
-  msg('Préparation du PDF…');
-  try { await chargerJsPDF(); } catch (err){ msg('Pas de connexion pour créer le PDF.'); return; }
-  try { await enregistrerFichier(x.fichier.replace(/[\\/:*?"<>|]/g, '').slice(0, 60) + '.pdf', recapPDF(x.S, x.titre, x.mention)); msg(crRempli() ? 'PDF du compte rendu enregistré, avec le mesurage et le croquis.' : 'PDF enregistré.'); }
-  catch (err){ msg(err && err.code === 'declined' ? '' : 'Le PDF n\'a pas pu être enregistré.'); }
-});
-
 /* Hors connexion : l'app hébergée met en cache ses fichiers (sw.js) */
-if (horsClaude && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+/* (enregistré en fin de chargement, et sans jamais bloquer l'app : un aperçu isolé interdit le service worker) */
 
-let sec = 'rdv', vSub = 'diags', rSub = 'frais';
-try { sec = localStorage.getItem('calepin.sec') || 'rdv'; vSub = localStorage.getItem('calepin.vsub') || 'diags'; rSub = localStorage.getItem('calepin.rsub') || 'frais'; } catch(e){}
+let sec = 'rdv', vSub = 'diags', rSub = 'frais', aSub = 'budget';
+try { sec = localStorage.getItem('calepin.sec') || 'rdv'; vSub = localStorage.getItem('calepin.vsub') || 'diags'; rSub = localStorage.getItem('calepin.rsub') || 'frais'; aSub = localStorage.getItem('calepin.asub') || 'budget'; } catch(e){}
+if (!['budget','dec'].includes(aSub)) aSub = 'budget';
 if (sec === 'frais') sec = 'rdv';
 if (!['rdv','acq','vendeur','est','loc'].includes(sec)) sec = 'rdv';
 if (!['frais','cr','mes'].includes(rSub)) rSub = 'frais';
-function montrer(x){ sec = x; try{localStorage.setItem('calepin.sec', x); localStorage.setItem('calepin.vsub', vSub); localStorage.setItem('calepin.rsub', rSub)}catch(e){}
+function montrer(x){ sec = x; try{localStorage.setItem('calepin.sec', x); localStorage.setItem('calepin.vsub', vSub); localStorage.setItem('calepin.rsub', rSub); localStorage.setItem('calepin.asub', aSub)}catch(e){}
   document.querySelectorAll('#r-seg button').forEach(b => b.classList.toggle('on', b.dataset.v === rSub));
   $('r-sub').classList.toggle('cache', x !== 'rdv'); $('sec-cr').classList.toggle('cache', !(x === 'rdv' && rSub === 'cr')); $('sec-mes').classList.toggle('cache', !(x === 'rdv' && rSub === 'mes'));
   if (x === 'rdv' && rSub === 'cr') crMaj();
   document.querySelectorAll('nav button[data-sec]').forEach(b => b.classList.toggle('on', b.dataset.sec === x));
   document.querySelectorAll('#v-seg button').forEach(b => b.classList.toggle('on', b.dataset.v === vSub));
-  $('sec-frais').classList.toggle('cache', !(x === 'rdv' && rSub === 'frais')); $('sec-acq').classList.toggle('cache', x !== 'acq'); $('sec-est').classList.toggle('cache', x !== 'est'); $('sec-loc').classList.toggle('cache', x !== 'loc');
+  $('sec-frais').classList.toggle('cache', !(x === 'rdv' && rSub === 'frais')); $('a-sub').classList.toggle('cache', x !== 'acq'); document.querySelectorAll('#a-seg button').forEach(b => b.classList.toggle('on', b.dataset.v === aSub));
+  $('sec-acq').classList.toggle('cache', !(x === 'acq' && aSub === 'budget')); $('sec-dec').classList.toggle('cache', !(x === 'acq' && aSub === 'dec')); $('sec-est').classList.toggle('cache', x !== 'est'); $('sec-loc').classList.toggle('cache', x !== 'loc');
   $('v-sub').classList.toggle('cache', x !== 'vendeur');
   $('sec-diags').classList.toggle('cache', !(x === 'vendeur' && vSub === 'diags'));
   $('sec-pieces').classList.toggle('cache', !(x === 'vendeur' && vSub === 'pieces'));
@@ -2364,7 +2576,9 @@ function montrer(x){ sec = x; try{localStorage.setItem('calepin.sec', x); localS
 document.querySelectorAll('nav button[data-sec]').forEach(b => b.onclick = () => montrer(b.dataset.sec));
 document.querySelectorAll('#v-seg button').forEach(b => b.onclick = () => { vSub = b.dataset.v; montrer('vendeur'); });
 document.querySelectorAll('#r-seg button').forEach(b => b.onclick = () => { rSub = b.dataset.v; montrer('rdv'); });
+document.querySelectorAll('#a-seg button').forEach(b => b.onclick = () => { aSub = b.dataset.v; montrer('acq'); });
 montrer(sec); diagCalc(); acqCalc(); piecesRender(); pvCalc(); estCalc(); locCalc();
+try { if (horsClaude && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 </script>
 </body>
 </html>

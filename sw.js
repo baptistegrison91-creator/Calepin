@@ -1,6 +1,6 @@
 // Calepin : fonctionnement hors connexion.
 // L'app s'ouvre depuis le cache, puis se met à jour en arrière-plan : une nouvelle version s'affiche au lancement suivant.
-const CACHE = 'calepin-v1';
+const CACHE = 'calepin-v3';
 const FICHIERS = ['./', 'index.html', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())); });
